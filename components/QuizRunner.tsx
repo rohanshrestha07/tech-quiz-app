@@ -148,7 +148,7 @@ export function QuizRunner({
       </div>
 
       {selected !== null && (
-        <div className="mt-5 rounded-xl border border-line bg-fog/60 px-4 py-3 text-sm leading-relaxed text-slate">
+        <div className="mt-5 rounded-xl border-l-4 border-violet bg-violet/10 px-4 py-3 text-sm leading-relaxed text-slate">
           {question.explanation}
         </div>
       )}

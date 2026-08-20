@@ -76,26 +76,34 @@ export function ResultsView({
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        <button
-          onClick={onRetake}
-          className="inline-flex items-center gap-2 rounded-full bg-sunset px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sunset/30 transition-colors hover:bg-sunset-deep"
-        >
-          <RotateCcw size={15} /> Retake this level
-        </button>
-        <Link
-          href={`/${categorySlug}`}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-violet/40"
-        >
-          Try another level
-        </Link>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-2 py-2.5 text-sm font-semibold text-slate transition-colors hover:text-violet"
-        >
-          <ArrowLeft size={15} /> All subjects
-        </Link>
-      </div>
+      {/* Dynamic Action Buttons */}
+      {(() => {
+        const isCourse = categorySlug.startsWith("courses");
+        return (
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              onClick={onRetake}
+              className="inline-flex items-center gap-2 rounded-full bg-sunset px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-sunset/30 transition-colors hover:bg-sunset-deep"
+            >
+              <RotateCcw size={15} /> {isCourse ? "Retake this quiz" : "Retake this level"}
+            </button>
+            <Link
+              href={`/${categorySlug}`}
+              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-violet/40"
+            >
+              {isCourse ? "Try another topic" : "Try another level"}
+            </Link>
+            {!isCourse && (
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 px-2 py-2.5 text-sm font-semibold text-slate transition-colors hover:text-violet"
+              >
+                <ArrowLeft size={15} /> All subjects
+              </Link>
+            )}
+          </div>
+        );
+      })()}
 
       <div className="mt-12">
         <p className="font-mono text-xs uppercase tracking-wide text-slate">answer review</p>

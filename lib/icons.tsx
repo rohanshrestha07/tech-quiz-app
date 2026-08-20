@@ -1,4 +1,18 @@
-import { Braces, FileCode2, Network, SquareTerminal, CloudCog, BrainCircuit, LucideIcon } from "lucide-react";
+import {
+  Braces,
+  FileCode2,
+  Network,
+  SquareTerminal,
+  CloudCog,
+  BrainCircuit,
+  Container,
+  Database,
+  ShieldCheck,
+  Atom,
+  FileType2,
+  Boxes,
+  LucideIcon,
+} from "lucide-react";
 
 export const categoryIcons: Record<string, LucideIcon> = {
   javascript: Braces,
@@ -7,4 +21,10 @@ export const categoryIcons: Record<string, LucideIcon> = {
   linux: SquareTerminal,
   cloud: CloudCog,
   "ai-ml": BrainCircuit,
+  devops: Container,
+  database: Database,
+  cybersecurity: ShieldCheck,
+  react: Atom,
+  typescript: FileType2,
+  go: Boxes,
 };
